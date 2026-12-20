@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#07182a">
+  <title>Lanternfall</title>
+  <link rel="icon" type="image/svg+xml" href="/lantern.svg">
+  <link rel="stylesheet" href="/src/interface.css">
+  <style>*{box-sizing:border-box}body{overflow:hidden;margin:0;background:#07182a;color:#ffe7be}canvas{display:block}[hidden]{display:none!important}</style>
+</head>
+<body>
+  <main id="game" aria-label="Lanternfall. A journey to the bell of dawn."></main>
+  <div id="screen" hidden>
+    <div id="hitVignette"></div>
+    <div id="hud">
+      <div id="topControls">
+        <button data-do="pause" title="Pause (Esc)" aria-label="Pause">
+          <svg viewBox="0 0 32 32"><path d="M12 9v14m8-14v14"/></svg>
+        </button>
+        <button data-do="mute" id="speaker" title="Sound (M)" aria-label="Mute sound">
+          <svg viewBox="0 0 32 32"><path d="M6 13h4l6-5v16l-6-5H6ZM20 12q4 4 0 8m3-11q7 7 0 14"/><path class="slash" d="M5 5l22 22"/></svg>
+        </button>
+      </div>
+      <div id="anchor" hidden><svg viewBox="0 0 56 56"><path d="M28 12L44 28 28 44 12 28Z"/><path class="partial" d="M13 20L28 5 43 20M13 36L28 51 43 36"/></svg></div>
+      <div id="versus" hidden>
+        <div class="bar"><div id="hp"></div></div>
+        <div id="petals"><i></i><i></i><i></i></div>
+      </div>
+      <div id="health">
+        <svg viewBox="0 0 34 32"><path d="M2 16L17 3 32 16 17 29Z M8 16L17 8 26 16 17 24Z"/><path d="M2 16h6m18 0h6M17 3v5m0 16v5"/><path class="core" d="M13 16L17 12 21 16 17 20Z"/></svg>
+        <span>100</span>
+      </div>
+      <div id="hint" hidden></div>
+      <div id="watch" hidden></div>
+    </div>
+    <div id="touch" hidden>
+      <div data-stick><div></div></div>
+      <div id="actions">
+        <button data-input="burst">Petals</button>
+        <button data-input="parry">Parry</button>
+        <button data-input="roll">Dodge</button>
+        <button data-input="jump">Jump</button>
+        <button data-input="strike">Hook</button>
+      </div>
+    </div>
+    <div id="veil" hidden></div>
+    <section id="sheet" hidden aria-label="Journey menu"></section>
+    <aside id="lab" hidden aria-label="Motion studio"></aside>
+  </div>
+  <div id="loading">
+    <div class="splash">
+      <div class="crest"><img src="/lantern.svg" width="72" height="90" alt=""></div>
+      <h1>Lanternfall</h1>
+      <div class="loading-line"><span></span><i></i></div>
+      <small id="loadingNote">Lighting the city</small>
+    </div>
+  </div>
+  <script>
+    function lost(e) {
+      if (document.querySelector('#loading')?.hidden) return
+      const message = document.querySelector('#loadingNote')
+      if (message) {
+        message.textContent = 'The city could not load. Enable WebGL 2 and reload.'
+        message.style.letterSpacing = '1px'
+      }
+    }
+    addEventListener('error', lost)
+    addEventListener('unhandledrejection', lost)
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
